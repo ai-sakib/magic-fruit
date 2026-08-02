@@ -8,32 +8,35 @@ export function createI18nPlugin(locale = 'en') {
   return createI18n({ legacy: false, locale, messages })
 }
 
-function globalOptions({ locale = 'en', pinia = true } = {}) {
+function globalOptions({ locale = 'en', pinia = true, stubs } = {}) {
   const plugins = [createI18nPlugin(locale)]
 
   if (pinia) {
     plugins.push(createTestingPinia({ createSpy: vi.fn, stubActions: false }))
   }
 
-  return { plugins }
+  return { plugins, stubs }
 }
 
 /** Mount a component with i18n + a testing Pinia already wired up. */
-export function mountWith(component, { props, locale, pinia, ...rest } = {}) {
+export function mountWith(
+  component,
+  { props, locale, pinia, stubs, ...rest } = {}
+) {
   return mount(component, {
     props,
-    global: globalOptions({ locale, pinia }),
+    global: globalOptions({ locale, pinia, stubs }),
     ...rest,
   })
 }
 
 export function shallowMountWith(
   component,
-  { props, locale, pinia, ...rest } = {}
+  { props, locale, pinia, stubs, ...rest } = {}
 ) {
   return shallowMount(component, {
     props,
-    global: globalOptions({ locale, pinia }),
+    global: globalOptions({ locale, pinia, stubs }),
     ...rest,
   })
 }

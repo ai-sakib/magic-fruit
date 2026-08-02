@@ -32,6 +32,8 @@
   "general.next": "Siguiente",
   "general.yes": "Sí",
   "general.no": "No",
+  "general.home": "Inicio",
+  "general.quit": "Salir del juego",
   "general.round-of": "Pregunta {current} de {total}",
   "general.ta-da": "¡Tachán!",
   "general.sound-on": "Activar el sonido",
@@ -41,5 +43,9 @@
   "general.play-again": "¡Jugar de nuevo !",
   "general.or": "O",
   "project.title": "Fruta Magica",
-  "project.tagline": "Piensa en una fruta: la adivinaré en 7 preguntas."
+  "project.tagline": "Piensa en una fruta: la adivinaré en 7 preguntas.",
+  "quit.title": "¿Salir del juego?",
+  "quit.message": "Se perderán tus respuestas hasta ahora.",
+  "quit.confirm": "Salir",
+  "quit.cancel": "Seguir jugando"
 }

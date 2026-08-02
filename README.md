@@ -43,7 +43,8 @@ app/pages/index.vue      The only route — renders GameScreen
 
 app/components/
   game/                  Everything specific to playing the game
-    GameScreen.vue         Picks the screen for the current phase
+    GameScreen.vue         Picks the screen for the current phase; owns quitting
+    GameTopBar.vue         "Home" control, shown on every screen but the intro
     IntroScreen.vue        Title, how-it-works, start button
     BoardScreen.vue        Full catalogue — the player picks in secret
     QuestionScreen.vue     "Is it here?" + yes/no
@@ -57,6 +58,7 @@ app/components/
     AppIcon.vue            One component for the whole icon set
     BaseButton.vue         Variants and sizes in button.styles.js
     ActionBar.vue          Fixed bottom bar for primary actions
+    ConfirmDialog.vue      Generic confirm/cancel dialog (Escape, backdrop)
     LanguageSelect.vue     Locale switcher
     SoundToggle.vue        Mute/unmute
 
@@ -96,6 +98,10 @@ The rule of thumb: `constants/` holds data, `composables/` holds behaviour,
   icons inherit `currentColor` and font size.
 - **Motion.** Screen transitions and entrance animations are defined in the
   Tailwind theme and are disabled under `prefers-reduced-motion`.
+- **Always a way out.** A "Home" control sits above every screen except the
+  intro, and Escape does the same on a keyboard. Quitting mid-game asks for
+  confirmation first; from the result screen it just goes, since there is no
+  progress left to lose.
 
 ## Adding a language
 

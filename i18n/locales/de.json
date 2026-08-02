@@ -32,6 +32,8 @@
   "general.next": "Nächste",
   "general.yes": "Ja",
   "general.no": "Nein",
+  "general.home": "Startseite",
+  "general.quit": "Spiel beenden",
   "general.round-of": "Frage {current} von {total}",
   "general.ta-da": "Tada!",
   "general.sound-on": "Ton einschalten",
@@ -41,5 +43,9 @@
   "general.play-again": "Nochmal spielen !",
   "general.or": "oder",
   "project.title": "Zauberfrucht",
-  "project.tagline": "Denk an eine Frucht – ich errate sie in 7 Fragen."
+  "project.tagline": "Denk an eine Frucht – ich errate sie in 7 Fragen.",
+  "quit.title": "Spiel verlassen?",
+  "quit.message": "Deine bisherigen Antworten gehen verloren.",
+  "quit.confirm": "Verlassen",
+  "quit.cancel": "Weiterspielen"
 }

@@ -32,6 +32,8 @@
   "general.next": "Next",
   "general.yes": "Yes",
   "general.no": "No",
+  "general.home": "Home",
+  "general.quit": "Quit the game",
   "general.round-of": "Question {current} of {total}",
   "general.ta-da": "Ta-da!",
   "general.sound-on": "Turn sound on",
@@ -41,5 +43,9 @@
   "general.play-again": "Play again !",
   "general.or": "Or",
   "project.title": "Magic Fruit",
-  "project.tagline": "Think of a fruit — I'll guess it in 7 questions."
+  "project.tagline": "Think of a fruit — I'll guess it in 7 questions.",
+  "quit.title": "Leave the game?",
+  "quit.message": "Your answers so far will be lost.",
+  "quit.confirm": "Leave",
+  "quit.cancel": "Keep playing"
 }

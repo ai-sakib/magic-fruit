@@ -32,6 +32,8 @@
   "general.next": "Suivant",
   "general.yes": "Oui",
   "general.no": "Non",
+  "general.home": "Accueil",
+  "general.quit": "Quitter le jeu",
   "general.round-of": "Question {current} sur {total}",
   "general.ta-da": "Et voilà !",
   "general.sound-on": "Activer le son",
@@ -41,5 +43,9 @@
   "general.play-again": "Jouez à nouveau !",
   "general.or": "ou",
   "project.title": "Fruit magique",
-  "project.tagline": "Pensez à un fruit : je le devine en 7 questions."
+  "project.tagline": "Pensez à un fruit : je le devine en 7 questions.",
+  "quit.title": "Quitter le jeu ?",
+  "quit.message": "Vos réponses seront perdues.",
+  "quit.confirm": "Quitter",
+  "quit.cancel": "Continuer à jouer"
 }

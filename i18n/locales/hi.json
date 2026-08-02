@@ -32,6 +32,8 @@
   "general.next": "आगामी",
   "general.yes": "हाँ",
   "general.no": "नहीं",
+  "general.home": "होम",
+  "general.quit": "खेल छोड़ें",
   "general.round-of": "सवाल {current} / {total}",
   "general.ta-da": "लीजिए!",
   "general.sound-on": "ध्वनि चालू करें",
@@ -41,5 +43,9 @@
   "general.play-again": "फिर से खेलें!",
   "general.or": "या",
   "project.title": "जादू का फल",
-  "project.tagline": "एक फल सोचिए — मैं 7 सवालों में बता दूँगा।"
+  "project.tagline": "एक फल सोचिए — मैं 7 सवालों में बता दूँगा।",
+  "quit.title": "खेल छोड़ दें?",
+  "quit.message": "अब तक के आपके जवाब मिट जाएँगे।",
+  "quit.confirm": "छोड़ें",
+  "quit.cancel": "खेलते रहें"
 }

@@ -32,6 +32,8 @@
   "general.next": "Avanti",
   "general.yes": "Sì",
   "general.no": "No",
+  "general.home": "Home",
+  "general.quit": "Esci dal gioco",
   "general.round-of": "Domanda {current} di {total}",
   "general.ta-da": "Ta-dà!",
   "general.sound-on": "Attiva l'audio",
@@ -41,5 +43,9 @@
   "general.play-again": "Gioca di nuovo!",
   "general.or": "O",
   "project.title": "Il Frutto Magico",
-  "project.tagline": "Pensa a una frutta: la indovino in 7 domande."
+  "project.tagline": "Pensa a una frutta: la indovino in 7 domande.",
+  "quit.title": "Uscire dal gioco?",
+  "quit.message": "Le risposte date finora andranno perse.",
+  "quit.confirm": "Esci",
+  "quit.cancel": "Continua a giocare"
 }

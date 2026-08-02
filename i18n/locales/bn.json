@@ -32,6 +32,8 @@
   "general.next": "পরবর্তী",
   "general.yes": "হ্যাঁ",
   "general.no": "না",
+  "general.home": "হোম",
+  "general.quit": "খেলা বন্ধ করুন",
   "general.round-of": "প্রশ্ন {current} / {total}",
   "general.ta-da": "চমক !",
   "general.sound-on": "শব্দ চালু করুন",
@@ -41,5 +43,9 @@
   "general.play-again": "আরো এক বার হয়ে যাক !",
   "general.or": "অথবা",
   "project.title": "জাদুর ফল",
-  "project.tagline": "একটি ফল ভাবুন — ৭টি প্রশ্নে আমি বলে দেব।"
+  "project.tagline": "একটি ফল ভাবুন — ৭টি প্রশ্নে আমি বলে দেব।",
+  "quit.title": "খেলা ছেড়ে দেবেন?",
+  "quit.message": "এতক্ষণের উত্তরগুলো হারিয়ে যাবে।",
+  "quit.confirm": "ছেড়ে দিন",
+  "quit.cancel": "খেলা চালিয়ে যান"
 }
