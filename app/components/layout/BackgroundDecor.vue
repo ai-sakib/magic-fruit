@@ -1,6 +1,8 @@
 <template>
-  <!-- Purely decorative colour wash; kept out of the flow and off the a11y tree. -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <!-- Purely decorative colour wash; kept out of the flow and off the a11y tree. -->
     <div
       class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-glow-brand blur-3xl sm:h-96 sm:w-96" />
     <div

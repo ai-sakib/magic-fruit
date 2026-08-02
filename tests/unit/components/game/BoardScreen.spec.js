@@ -12,20 +12,18 @@ describe('@/components/game/BoardScreen.vue', () => {
     )
   })
 
+  it('tells the player to keep it secret', () => {
+    expect(factory().text()).toContain(messages.en['board.hint'])
+  })
+
   it('shows the whole catalogue', () => {
     expect(factory().findAll('[data-testid="fruit"]')).toHaveLength(
       ALL_FRUITS.length
     )
   })
 
-  it.each([
-    ['back-button', 'back'],
-    ['next-button', 'next'],
-  ])('emits "%s" -> "%s"', async (testId, event) => {
-    const wrapper = factory()
-
-    await wrapper.find(`[data-testid="${testId}"]`).trigger('click')
-
-    expect(wrapper.emitted(event)).toBeTruthy()
+  // Its actions live in the shared GameActions bar; see that component's spec.
+  it('owns no action bar of its own', () => {
+    expect(factory().find('[data-testid="action-bar"]').exists()).toBe(false)
   })
 })

@@ -53,11 +53,10 @@ describe('@/components/game/ResultScreen.vue', () => {
     })
   })
 
-  it('emits restart from the play again button', async () => {
+  // "Play again" lives in the shared GameActions bar; see that component's spec.
+  it('owns no action bar of its own', () => {
     const wrapper = mountWith(ResultScreen, { props: { fruit: FRUITS.mango } })
 
-    await wrapper.find('[data-testid="play-again-button"]').trigger('click')
-
-    expect(wrapper.emitted('restart')).toBeTruthy()
+    expect(wrapper.find('[data-testid="action-bar"]').exists()).toBe(false)
   })
 })

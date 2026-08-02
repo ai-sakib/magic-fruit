@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ALL_FRUITS, ANSWERS, ROUND_FRUITS } from '@/constants/fruits'
-import { TOTAL_QUESTIONS } from '@/composables/useGame'
+import { TOTAL_QUESTIONS } from '@/constants/game'
 
 describe('@/constants/fruits', () => {
   it('gives every fruit a unique id', () => {

@@ -22,12 +22,12 @@ describe('@/components/game/IntroScreen.vue', () => {
     expect(wrapper.text()).toContain(messages.en['intro.step-reveal'])
   })
 
-  it('emits "start" from the play button', async () => {
+  // "Start playing" lives in the shared GameActions bar; see that spec.
+  it('owns no call to action of its own', () => {
     const wrapper = mountWith(IntroScreen)
 
-    await wrapper.find('[data-testid="start-button"]').trigger('click')
-
-    expect(wrapper.emitted('start')).toBeTruthy()
+    expect(wrapper.find('[data-testid="start-button"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="action-bar"]').exists()).toBe(false)
   })
 
   it('loads the hero image eagerly — it is above the fold', () => {

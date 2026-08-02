@@ -1,19 +1,13 @@
 <template>
-  <div class="flex flex-1 flex-col">
-    <GameTopBar v-if="isPlaying" @exit="requestExit" />
-
+  <div class="flex flex-1 flex-col pb-28">
+    <!-- The pb above clears the fixed action bar, which overlays every screen. -->
     <Transition name="page" mode="out-in">
-      <IntroScreen
-        v-if="game.phase === PHASE.Intro"
-        key="intro"
-        @start="game.start" />
+      <IntroScreen v-if="game.phase === PHASE.Intro" key="intro" />
 
       <BoardScreen
         v-else-if="game.phase === PHASE.Board"
         key="board"
-        :fruits="game.fruits"
-        @back="game.previous"
-        @next="game.next" />
+        :fruits="game.fruits" />
 
       <QuestionScreen
         v-else-if="game.phase === PHASE.Question"
@@ -21,73 +15,54 @@
         :round="game.questionNumber"
         :total-rounds="game.totalQuestions"
         :progress="game.progress"
-        :fruits="game.fruits"
-        @answer="game.answer" />
+        :fruits="game.fruits" />
 
-      <ResultScreen
-        v-else
-        key="result"
-        :fruit="game.result"
-        @restart="game.start" />
+      <ResultScreen v-else key="result" :fruit="game.result" />
     </Transition>
 
+    <!--
+      One bar for the whole game, mounted outside the transition above so it
+      never re-lays-out as screens come and go.
+    -->
+    <ActionBar>
+      <GameActions
+        :phase="game.phase"
+        @start="game.start"
+        @back="game.previous"
+        @next="game.next"
+        @answer="game.answer"
+        @restart="game.start" />
+    </ActionBar>
+
     <ConfirmDialog
-      v-if="isConfirmingExit"
+      v-if="game.isConfirmingExit"
       :title="$t('quit.title')"
       :message="$t('quit.message')"
       :confirm-label="$t('quit.confirm')"
       :cancel-label="$t('quit.cancel')"
-      @confirm="exitToHome"
-      @cancel="isConfirmingExit = false" />
+      @confirm="game.confirmExit"
+      @cancel="game.cancelExit" />
   </div>
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { PHASE, useGame } from '@/composables/useGame'
-import GameTopBar from '@/components/game/GameTopBar.vue'
+import { onBeforeUnmount, onMounted } from 'vue'
+import { PHASE } from '@/constants/game'
+import { useGameStore } from '@/stores/game'
+import GameActions from '@/components/game/GameActions.vue'
 import IntroScreen from '@/components/game/IntroScreen.vue'
 import BoardScreen from '@/components/game/BoardScreen.vue'
 import QuestionScreen from '@/components/game/QuestionScreen.vue'
 import ResultScreen from '@/components/game/ResultScreen.vue'
+import ActionBar from '@/components/ui/ActionBar.vue'
 import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 
-// `reactive` unwraps the refs so the template reads `game.phase`, not `.value`.
-const game = reactive(useGame())
-
-const isConfirmingExit = ref(false)
-
-/** Any phase the player can leave from — i.e. everything but the home screen. */
-const isPlaying = computed(() => game.phase !== PHASE.Intro)
-
-/** True once answers have been given that quitting would throw away. */
-const hasProgressAtRisk = computed(
-  () => game.phase === PHASE.Board || game.phase === PHASE.Question
-)
-
-function requestExit() {
-  if (!isPlaying.value) {
-    return
-  }
-
-  // Nothing left to lose on the result screen, so don't nag.
-  if (!hasProgressAtRisk.value) {
-    exitToHome()
-    return
-  }
-
-  isConfirmingExit.value = true
-}
-
-function exitToHome() {
-  isConfirmingExit.value = false
-  game.reset()
-}
+const game = useGameStore()
 
 function onKeydown(event) {
   // While the dialog is open it owns Escape (it cancels itself).
-  if (event.key === 'Escape' && !isConfirmingExit.value) {
-    requestExit()
+  if (event.key === 'Escape' && !game.isConfirmingExit) {
+    game.requestExit()
   }
 }
 

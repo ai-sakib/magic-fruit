@@ -1,29 +1,29 @@
-import { computed, readonly, ref } from 'vue'
+import { computed, ref } from 'vue'
+import { defineStore } from 'pinia'
+import {
+  BOARD_ROUND,
+  INTRO_ROUND,
+  PHASE,
+  RESULT_ROUND,
+  TOTAL_QUESTIONS,
+} from '@/constants/game'
 import { ANSWERS, ROUND_FRUITS } from '@/constants/fruits'
 import { useSound } from '@/composables/useSound'
-
-export const PHASE = {
-  Intro: 'intro',
-  Board: 'board',
-  Question: 'question',
-  Result: 'result',
-}
-
-const INTRO_ROUND = -1
-const BOARD_ROUND = 0
-/** Rounds 1..N are the questions; the map also holds round 0 (the board). */
-export const TOTAL_QUESTIONS = ROUND_FRUITS.size - 1
-const RESULT_ROUND = TOTAL_QUESTIONS + 1
 
 /**
  * The whole game as a small state machine: a round counter plus a score.
  * Components read derived state and call intents — they never touch the counter.
+ *
+ * This is a store rather than a plain composable because the header needs to
+ * drive it too (the logo doubles as a way home), and the header lives in the
+ * layout, outside the page that renders the game.
  */
-export function useGame() {
+export const useGameStore = defineStore('game', () => {
   const { play } = useSound()
 
   const round = ref(INTRO_ROUND)
   const score = ref(0)
+  const isConfirmingExit = ref(false)
 
   const phase = computed(() => {
     if (round.value <= INTRO_ROUND) {
@@ -50,6 +50,14 @@ export function useGame() {
 
   /** The fruit the score maps to, or `null` when the answers were inconsistent. */
   const result = computed(() => ANSWERS.get(score.value) ?? null)
+
+  /** Any phase the player can leave from — i.e. everything but the intro. */
+  const isPlaying = computed(() => phase.value !== PHASE.Intro)
+
+  /** True while answers exist that quitting would throw away. */
+  const hasProgressAtRisk = computed(
+    () => phase.value === PHASE.Board || phase.value === PHASE.Question
+  )
 
   function start() {
     round.value = BOARD_ROUND
@@ -99,21 +107,50 @@ export function useGame() {
   function reset() {
     round.value = INTRO_ROUND
     score.value = 0
+    isConfirmingExit.value = false
+  }
+
+  /** Ask to go home, confirming first only when there's something to lose. */
+  function requestExit() {
+    if (!isPlaying.value) {
+      return
+    }
+
+    if (!hasProgressAtRisk.value) {
+      reset()
+      return
+    }
+
+    isConfirmingExit.value = true
+  }
+
+  function confirmExit() {
+    reset()
+  }
+
+  function cancelExit() {
+    isConfirmingExit.value = false
   }
 
   return {
-    round: readonly(round),
-    score: readonly(score),
+    round,
+    score,
     phase,
     fruits,
     questionNumber,
     totalQuestions: TOTAL_QUESTIONS,
     progress,
     result,
+    isPlaying,
+    hasProgressAtRisk,
+    isConfirmingExit,
     start,
     answer,
     next,
     previous,
     reset,
+    requestExit,
+    confirmExit,
+    cancelExit,
   }
-}
+})

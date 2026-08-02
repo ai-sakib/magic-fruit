@@ -216,3 +216,17 @@
   opacity: 0;
   transform: translateY(8px);
 }
+
+/*
+ * Action-bar contents. Deliberately opacity-only and quicker than the screen
+ * transition: the bar itself must never appear to move or resize.
+ */
+.actions-enter-active,
+.actions-leave-active {
+  transition: opacity 0.16s ease;
+}
+
+.actions-enter-from,
+.actions-leave-to {
+  opacity: 0;
+}

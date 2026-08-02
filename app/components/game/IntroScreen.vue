@@ -34,17 +34,8 @@
         <span class="text-sm font-medium leading-snug" v-text="$t(key)" />
       </li>
     </ol>
-
-    <BaseButton
-      data-testid="start-button"
-      size="lg"
-      class="w-full max-w-md"
-      @click="$emit('start')">
-      <template #leading>
-        <AppIcon name="play" size="md" />
-      </template>
-      {{ $t('general.play') }}
-    </BaseButton>
+    <!-- "Start playing" lives in the shared action bar, with every other
+         primary action, so the bar is identical on every screen. -->
   </section>
 </template>
 
@@ -52,10 +43,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import BaseButton from '@/components/ui/BaseButton.vue'
 import FruitImage from '@/components/game/FruitImage.vue'
-
-defineEmits(['start'])
 
 const steps = [
   { icon: 'hand-pointer', key: 'intro.step-pick' },
