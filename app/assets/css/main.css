@@ -93,9 +93,50 @@
   }
 }
 
-/* Dark mode is one wholesale re-point of the colour tokens. */
+:root {
+  color-scheme: light;
+}
+
+/*
+ * Dark mode is one wholesale re-point of the colour tokens, reached two ways:
+ *
+ *   1. `<html data-theme="dark">` — an explicit choice from the theme toggle,
+ *      also written pre-paint by the inline script in `nuxt.config.ts`.
+ *   2. The OS preference, but only while nothing has set `data-theme` — i.e.
+ *      the first paint and JS-less clients. Once the app runs, the attribute is
+ *      always present, so this branch stops applying and `light` can win over a
+ *      dark OS.
+ *
+ * The two declaration lists must stay identical.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-surface: #090c14;
+  --color-card: #181c26;
+  --color-ink: #f4f4f5;
+  --color-muted: #949ba8;
+  --color-line: #2c323f;
+  --color-brand: #34d399;
+  --color-brand-soft: #063c2f;
+  --color-brand-strong: #6ee7b7;
+  --color-accent: #fbbf24;
+  --color-danger: #fb7185;
+  --color-on-brand: #061410;
+
+  --color-glass: rgb(24 28 38 / 0.8);
+  --color-glass-line: rgb(44 50 63 / 0.7);
+  --color-bar: rgb(9 12 20 / 0.85);
+  --color-brand-hairline: rgb(52 211 153 / 0.5);
+  --color-glow-brand: rgb(52 211 153 / 0.28);
+  --color-glow-accent: rgb(251 191 36 / 0.2);
+  --color-glow-danger: rgb(251 113 133 / 0.15);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
     --color-surface: #090c14;
     --color-card: #181c26;
     --color-ink: #f4f4f5;

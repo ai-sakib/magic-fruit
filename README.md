@@ -59,19 +59,21 @@ app/components/
     BaseButton.vue         Variants and sizes in button.styles.js
     ActionBar.vue          Fixed bottom bar for primary actions
     ConfirmDialog.vue      Generic confirm/cancel dialog (Escape, backdrop)
+    ThemeToggle.vue        Cycles system / light / dark
     LanguageSelect.vue     Locale switcher
     SoundToggle.vue        Mute/unmute
 
 app/composables/
   useGame.js             The game state machine (rounds, score, phases)
   useSound.js            Sound effects, gated on the user's preference
+  useTheme.js            Resolves system/light/dark onto <html data-theme>
 
 app/constants/
   fruits.js              Catalogue, round layout, score -> fruit answers
   locales.js             Supported locales
   icons.js               Inline SVG icon bodies (Lucide geometry)
 
-app/stores/preferences.js  Pinia store for sound, persisted to localStorage
+app/stores/preferences.js  Sound + theme choice, persisted to localStorage
 app/assets/css/main.css    Tailwind entry + the whole design-token layer
 i18n/locales/*.json        Translations (bn, hi, en, es, fr, de, it)
 i18n/i18n.config.ts        vue-i18n runtime options (fallback locale)
@@ -86,10 +88,16 @@ The rule of thumb: `constants/` holds data, `composables/` holds behaviour,
 - **Mobile first.** Every layout starts at the small breakpoint and scales up.
   Primary actions live in a fixed bottom bar within thumb reach, tap targets are
   at least 44px, and safe-area insets are respected on notched devices.
+- **Light and dark.** The header toggle cycles **system → light → dark** and the
+  choice is remembered. `useTheme` resolves it onto `<html data-theme>`; an
+  inline script in `nuxt.config.ts` sets the same attribute before first paint,
+  so dark-mode users never see a white flash. With no JavaScript the app still
+  follows the OS, because the token block is also reachable from
+  `@media (prefers-color-scheme: dark)` while `data-theme` is absent.
 - **Semantic colour tokens.** `surface`, `card`, `ink`, `muted`, `brand`,
   `accent`, `danger` are declared in the Tailwind 4 `@theme` block in
-  `app/assets/css/main.css`; dark mode re-points those same variables in one
-  media query rather than adding a `dark:` variant to every element.
+  `app/assets/css/main.css`; switching theme re-points those same variables
+  rather than adding a `dark:` variant to every element.
   Translucent surfaces (`glass`, `bar`, `glow-*`) are their own tokens rather
   than `/opacity` modifiers — Tailwind resolves modifiers against the light
   value at build time, which would freeze them and break the dark swap.

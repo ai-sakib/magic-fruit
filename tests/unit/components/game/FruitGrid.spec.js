@@ -51,6 +51,20 @@ describe('@/components/game/FruitGrid.vue', () => {
     expect(image.attributes('height')).toBe('64')
   })
 
+  it('shows the artwork on the card itself, with no tinted tile behind it', () => {
+    const wrapper = mountWith(FruitGrid, { props: { fruits: [FRUITS.mango] } })
+
+    // The image wrapper only reserves space — any bg-* would show through the
+    // transparent PNG/WebP as a coloured plate.
+    const holder = wrapper.find('[data-testid="fruit-image"]').element
+      .parentElement.parentElement
+
+    expect(holder.className).not.toMatch(/\bbg-/)
+    expect(wrapper.find('[data-testid="fruit"]').html()).not.toContain(
+      'bg-brand-soft'
+    )
+  })
+
   it('updates when the round changes', async () => {
     const wrapper = mountWith(FruitGrid, { props: { fruits: ALL_FRUITS } })
 

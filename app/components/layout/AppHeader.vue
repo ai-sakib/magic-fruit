@@ -8,26 +8,30 @@
         <AppIcon name="sparkles" size="md" />
       </span>
 
-      <span class="min-w-0">
+      <!-- Three controls plus a wordmark won't fit a small phone; the mark
+           carries the branding there and the intro screen shows the name. -->
+      <span class="hidden min-w-0 sm:block">
         <span
           class="block truncate text-base font-extrabold tracking-tight sm:text-lg"
           data-testid="app-title"
           v-text="$t('project.title')" />
         <span
-          class="hidden text-xs text-muted sm:block"
+          class="hidden text-xs text-muted md:block"
           v-text="$t('project.tagline')" />
       </span>
     </div>
 
-    <div class="flex shrink-0 items-center gap-2">
+    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+      <ThemeToggle />
       <SoundToggle />
-      <LanguageSelect class="w-[9.5rem] sm:w-44" />
+      <LanguageSelect class="w-32 sm:w-44" />
     </div>
   </header>
 </template>
 
 <script setup>
 import AppIcon from '@/components/ui/AppIcon.vue'
+import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 import SoundToggle from '@/components/ui/SoundToggle.vue'
 import LanguageSelect from '@/components/ui/LanguageSelect.vue'
 </script>

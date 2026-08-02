@@ -36,6 +36,14 @@ export default defineNuxtConfig({
         { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/images/mango.svg' }],
+      script: [
+        {
+          // Resolve the theme before first paint so a dark-mode user never
+          // sees a white flash. Mirrors `useTheme` / the preferences store.
+          innerHTML: `try{var p=JSON.parse(localStorage.getItem('magic-fruit:preferences')||'{}'),t=p.theme||'system';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}catch(e){}`,
+          tagPosition: 'head',
+        },
+      ],
     },
     pageTransition: { name: 'page', mode: 'out-in' },
     layoutTransition: { name: 'page', mode: 'out-in' },
