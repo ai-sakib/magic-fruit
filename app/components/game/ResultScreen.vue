@@ -15,13 +15,22 @@
       class="text-sm font-medium text-muted sm:text-base"
       v-text="$t('general.your-answer')" />
 
+    <!--
+      No panel behind the reveal: the artwork is transparent and the glow is
+      blurred out to a soft halo, so the fruit reads as sitting on the page
+      rather than inside a card.
+    -->
     <div v-if="fruit" class="relative animate-pop">
       <span
         aria-hidden="true"
-        class="absolute inset-0 animate-pulse-ring rounded-full bg-glow-brand" />
-      <div
-        class="relative grid h-40 w-40 place-items-center rounded-full border border-glass-line bg-glass p-6 shadow-lift backdrop-blur-xl sm:h-48 sm:w-48">
-        <FruitImage :id="fruit.id" :alt="fruitName" :size="192" eager />
+        class="absolute inset-0 animate-pulse-ring rounded-full bg-glow-brand blur-2xl" />
+      <div class="relative h-52 w-52 sm:h-64 sm:w-64">
+        <FruitImage
+          :id="fruit.id"
+          :alt="fruitName"
+          :size="256"
+          eager
+          high-quality />
       </div>
     </div>
 
