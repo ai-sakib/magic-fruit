@@ -1,24 +1,19 @@
+<script setup lang="ts">
+import type { Fruit } from '~/constants/fruits'
+
+defineProps<{ fruits: readonly Fruit[] }>()
+</script>
+
 <template>
   <ul
-    v-if="hasFruits"
+    v-if="fruits.length"
     data-testid="fruit-grid"
-    class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-4">
+    class="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-4 md:grid-cols-5">
     <FruitCard
       v-for="(fruit, index) in fruits"
-      :key="`fruit-${fruit.id}`"
+      :key="fruit.id"
       :fruit="fruit"
-      class="animate-fade-up"
-      :style="{ animationDelay: `${Math.min(index, 12) * 30}ms` }" />
+      class="animate-pop"
+      :style="{ animationDelay: `${index * 35}ms` }" />
   </ul>
 </template>
-
-<script setup>
-import { computed } from 'vue'
-import FruitCard from '@/components/game/FruitCard.vue'
-
-const props = defineProps({
-  fruits: { type: Array, default: () => [] },
-})
-
-const hasFruits = computed(() => props.fruits.length > 0)
-</script>

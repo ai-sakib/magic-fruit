@@ -1,29 +1,40 @@
+<script setup lang="ts">
+import type { Fruit } from '~/constants/fruits'
+
+const TILES = [
+  'bg-tile-1',
+  'bg-tile-2',
+  'bg-tile-3',
+  'bg-tile-4',
+  'bg-tile-5',
+  'bg-tile-6',
+]
+
+const { fruit } = defineProps<{ fruit: Fruit }>()
+
+// Keyed on the fruit, so each keeps its colour from round to round.
+const tile = computed(() => TILES[fruit.id % TILES.length])
+</script>
+
 <template>
   <li
     data-testid="fruit"
-    class="card-surface flex items-center gap-3 p-2.5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-hairline hover:shadow-lift sm:flex-col sm:gap-2 sm:p-4 sm:text-center">
-    <!-- Sized box, no fill: the artwork is transparent and sits on the card. -->
+    class="group flex flex-col items-center gap-1.5 card-surface p-1.5 sm:p-2">
     <span
-      class="grid h-11 w-11 shrink-0 place-items-center sm:h-16 sm:w-16">
-      <FruitImage :id="fruit.id" :alt="name" :size="64" />
+      class="grid aspect-square w-full place-items-center rounded-2xl p-2"
+      :class="tile">
+      <FruitImage
+        :id="fruit.id"
+        :alt="$t(fruit.name)"
+        :size="128"
+        class="drop-shadow-md group-hover:animate-wiggle" />
     </span>
-
+    <!-- The image's alt already says the name. -->
     <span
+      aria-hidden="true"
       data-testid="fruit-name"
-      class="min-w-0 break-words text-sm font-semibold leading-tight sm:text-base"
-      v-text="name" />
+      class="text-center text-sm leading-tight font-semibold wrap-anywhere sm:text-base">
+      {{ $t(fruit.name) }}
+    </span>
   </li>
 </template>
-
-<script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import FruitImage from '@/components/game/FruitImage.vue'
-
-const props = defineProps({
-  fruit: { type: Object, required: true },
-})
-
-const { t } = useI18n()
-const name = computed(() => t(props.fruit.name))
-</script>

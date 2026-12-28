@@ -1,63 +1,45 @@
+<script setup lang="ts">
+import type { IconName } from '~/constants/icons'
+
+const STEPS: { icon: IconName; key: string; tile: string }[] = [
+  { icon: 'hand-pointer', key: 'intro.step-pick', tile: 'bg-tile-1' },
+  { icon: 'check', key: 'intro.step-answer', tile: 'bg-tile-3' },
+  { icon: 'sparkles', key: 'intro.step-reveal', tile: 'bg-tile-2' },
+]
+</script>
+
 <template>
   <section
     data-testid="intro-screen"
-    class="flex flex-1 flex-col items-center justify-center gap-7 py-6 text-center">
-    <div class="relative animate-pop">
-      <span
-        aria-hidden="true"
-        class="absolute inset-0 rounded-full bg-glow-brand blur-2xl" />
-      <div class="relative h-40 w-40 animate-float sm:h-52 sm:w-52">
-        <FruitImage
-          :id="1"
-          :alt="$t('fruit.jackfruit')"
-          :size="208"
-          eager
-          high-quality />
-      </div>
+    class="flex flex-1 flex-col items-center justify-center gap-5 py-4 text-center">
+    <div class="animate-pop">
+      <MagicMascot class="size-48 animate-float drop-shadow-xl sm:size-60" />
     </div>
 
-    <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-1 card-surface px-6 py-4">
       <h1
         data-testid="intro-title"
-        class="text-gradient text-balance text-3xl font-extrabold tracking-tight sm:text-5xl"
-        v-text="greeting" />
-
-      <p
-        class="text-balance text-sm text-muted sm:text-base"
-        v-text="$t('project.tagline')" />
+        class="text-3xl font-bold text-balance text-brand sm:text-5xl">
+        {{ $t('general.greetings', { title: $t('project.title') }) }}
+      </h1>
+      <p class="text-base text-balance text-muted sm:text-lg">
+        {{ $t('project.tagline') }}
+      </p>
     </div>
 
-    <ol class="grid w-full max-w-md gap-2.5 text-left sm:grid-cols-3">
+    <ol
+      class="grid w-full max-w-lg gap-3 text-left sm:grid-cols-3 sm:text-center">
       <li
-        v-for="{ icon, key } in steps"
+        v-for="{ icon, key, tile } in STEPS"
         :key="key"
-        class="card-surface flex items-center gap-3 p-3 sm:flex-col sm:gap-2 sm:p-4 sm:text-center">
+        class="flex items-center gap-3 card-surface p-3 sm:flex-col sm:gap-2">
         <span
-          class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-strong">
-          <AppIcon :name="icon" size="md" />
+          class="grid size-12 shrink-0 place-items-center rounded-full"
+          :class="tile">
+          <AppIcon :name="icon" size="lg" />
         </span>
-        <span class="text-sm font-medium leading-snug" v-text="$t(key)" />
+        <span class="leading-snug font-medium">{{ $t(key) }}</span>
       </li>
     </ol>
-    <!-- "Start playing" lives in the shared action bar, with every other
-         primary action, so the bar is identical on every screen. -->
   </section>
 </template>
-
-<script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import AppIcon from '@/components/ui/AppIcon.vue'
-import FruitImage from '@/components/game/FruitImage.vue'
-
-const steps = [
-  { icon: 'hand-pointer', key: 'intro.step-pick' },
-  { icon: 'check', key: 'intro.step-answer' },
-  { icon: 'sparkles', key: 'intro.step-reveal' },
-]
-
-const { t } = useI18n()
-const greeting = computed(() =>
-  t('general.greetings', { title: t('project.title') })
-)
-</script>

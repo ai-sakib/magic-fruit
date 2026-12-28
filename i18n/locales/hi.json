@@ -1,5 +1,5 @@
 {
-  "fruit.pick-fruit": "सूची में से कोई एक फल चुनें",
+  "fruit.pick-fruit": "मन ही मन एक फल चुनें, किसी को न बताएँ",
   "fruit.confirmation": "क्या आपका चुना हुआ फल इस सूची में है?",
   "fruit.available": "यहाँ उपलब्ध है?",
   "fruit.here": "यहाँ?",
@@ -21,7 +21,7 @@
   "fruit.papaya": "पपीता",
   "fruit.coconut": "नारियल",
   "board.step": "चरण 1",
-  "board.hint": "उसे याद रखें, किसी को बताएँ नहीं — फिर आगामी दबाएँ।",
+  "board.hint": "फिर आगामी दबाएँ।",
   "intro.step-pick": "एक फल चुनें और उसे गुप्त रखें",
   "intro.step-answer": "7 आसान हाँ या नहीं सवालों के जवाब दें",
   "intro.step-reveal": "देखें आपका फल कैसे बता दिया जाता है",

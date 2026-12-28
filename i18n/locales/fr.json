@@ -1,5 +1,5 @@
 {
-  "fruit.pick-fruit": "Choisir un fruit dans la liste",
+  "fruit.pick-fruit": "Choisissez un fruit dans votre tête, ne le dites à personne",
   "fruit.confirmation": "Le fruit que vous avez choisi est-il dans cette liste ?",
   "fruit.available": "Est-ce ici ?",
   "fruit.here": "Ici ?",
@@ -21,7 +21,7 @@
   "fruit.papaya": "Papaye",
   "fruit.coconut": "Noix de coco",
   "board.step": "Étape 1",
-  "board.hint": "Gardez-le pour vous, puis appuyez sur Suivant.",
+  "board.hint": "Puis appuyez sur Suivant.",
   "intro.step-pick": "Choisissez un fruit et gardez-le secret",
   "intro.step-answer": "Répondez à 7 questions rapides par oui ou non",
   "intro.step-reveal": "Regardez votre fruit être deviné",

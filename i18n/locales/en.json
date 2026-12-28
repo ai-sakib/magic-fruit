@@ -1,5 +1,5 @@
 {
-  "fruit.pick-fruit": "Pick a fruit from the list",
+  "fruit.pick-fruit": "Pick a fruit in your mind, don't tell anyone",
   "fruit.confirmation": "Is the fruit you picked in this list?",
   "fruit.available": "Is it here?",
   "fruit.here": "Here?",
@@ -21,7 +21,7 @@
   "fruit.papaya": "Papaya",
   "fruit.coconut": "Coconut",
   "board.step": "Step 1",
-  "board.hint": "Keep it to yourself, then tap Next.",
+  "board.hint": "Then tap Next.",
   "intro.step-pick": "Pick a fruit and keep it secret",
   "intro.step-answer": "Answer 7 quick yes or no questions",
   "intro.step-reveal": "Watch your fruit be revealed",

@@ -1,84 +1,59 @@
+<script setup lang="ts">
+defineProps<{
+  title: string
+  message: string
+  confirmLabel: string
+  cancelLabel: string
+}>()
+
+const emit = defineEmits<{ confirm: []; cancel: [] }>()
+
+// A native modal <dialog> gives focus trapping, Escape and a backdrop for free.
+const dialog = useTemplateRef('dialog')
+const titleId = useId()
+const messageId = useId()
+
+onMounted(() => dialog.value?.showModal())
+</script>
+
 <template>
-  <Teleport to="body">
+  <dialog
+    ref="dialog"
+    data-testid="confirm-dialog"
+    role="alertdialog"
+    :aria-labelledby="titleId"
+    :aria-describedby="messageId"
+    class="m-auto w-full max-w-sm bg-transparent p-4 backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+    @cancel.prevent="emit('cancel')"
+    @click.self="emit('cancel')">
     <div
-      data-testid="confirm-dialog"
-      class="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
-      <!-- Backdrop. Clicking it is the same as cancelling. -->
-      <div
-        data-testid="confirm-backdrop"
-        class="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        @click="$emit('cancel')" />
+      class="flex animate-pop flex-col items-center gap-2 card-surface p-6 text-center text-ink">
+      <MagicMascot mood="surprised" class="size-24" />
 
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        :aria-labelledby="titleId"
-        :aria-describedby="messageId"
-        class="card-surface relative w-full max-w-sm animate-pop p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-5">
-        <h2
-          :id="titleId"
-          data-testid="confirm-title"
-          class="text-lg font-extrabold tracking-tight"
-          v-text="title" />
+      <h2 :id="titleId" data-testid="confirm-title" class="text-2xl font-bold">
+        {{ title }}
+      </h2>
+      <p :id="messageId" data-testid="confirm-message" class="text-muted">
+        {{ message }}
+      </p>
 
-        <p
-          :id="messageId"
-          data-testid="confirm-message"
-          class="mt-1.5 text-sm text-muted"
-          v-text="message" />
-
-        <div class="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row">
-          <BaseButton
-            ref="cancelButton"
-            data-testid="confirm-cancel"
-            variant="neutral"
-            class="flex-1"
-            @click="$emit('cancel')">
-            {{ cancelLabel }}
-          </BaseButton>
-
-          <BaseButton
-            data-testid="confirm-accept"
-            variant="negative"
-            class="flex-1"
-            @click="$emit('confirm')">
-            {{ confirmLabel }}
-          </BaseButton>
-        </div>
+      <div class="mt-4 flex w-full flex-col-reverse gap-3 sm:flex-row">
+        <!-- `autofocus` lands on the safe choice. -->
+        <BaseButton
+          autofocus
+          data-testid="confirm-cancel"
+          class="flex-1"
+          @click="emit('cancel')">
+          {{ cancelLabel }}
+        </BaseButton>
+        <BaseButton
+          data-testid="confirm-accept"
+          variant="neutral"
+          class="flex-1"
+          @click="emit('confirm')">
+          {{ confirmLabel }}
+        </BaseButton>
       </div>
     </div>
-  </Teleport>
+  </dialog>
 </template>
-
-<script setup>
-import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
-import BaseButton from '@/components/ui/BaseButton.vue'
-
-defineProps({
-  title: { type: String, required: true },
-  message: { type: String, default: '' },
-  confirmLabel: { type: String, required: true },
-  cancelLabel: { type: String, required: true },
-})
-const emit = defineEmits(['confirm', 'cancel'])
-
-const id = useId()
-const titleId = `${id}-title`
-const messageId = `${id}-message`
-
-const cancelButton = ref(null)
-
-function onKeydown(event) {
-  if (event.key === 'Escape') {
-    emit('cancel')
-  }
-}
-
-onMounted(() => {
-  document.addEventListener('keydown', onKeydown)
-  // Focus the safe option — this dialog only ever guards a destructive action.
-  cancelButton.value?.$el?.focus()
-})
-
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
-</script>

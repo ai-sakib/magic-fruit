@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex min-h-[100dvh] flex-col">
+  <div class="relative isolate flex min-h-dvh flex-col">
     <BackgroundDecor />
 
     <div
@@ -12,18 +12,3 @@
     </div>
   </div>
 </template>
-
-<script setup>
-import { onMounted } from 'vue'
-import AppHeader from '@/components/layout/AppHeader.vue'
-import BackgroundDecor from '@/components/layout/BackgroundDecor.vue'
-import { usePreferencesStore } from '@/stores/preferences'
-import { useTheme } from '@/composables/useTheme'
-
-const preferences = usePreferencesStore()
-
-// Restore before the theme watcher settles so a stored choice isn't overwritten.
-onMounted(() => preferences.restore())
-
-useTheme()
-</script>

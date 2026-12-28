@@ -1,32 +1,37 @@
-<template>
-  <button
-    type="button"
-    data-testid="theme-toggle"
-    :data-theme-mode="theme"
-    :aria-label="label"
-    :title="label"
-    class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-card text-muted transition hover:border-brand-hairline hover:text-brand active:scale-95"
-    @click="cycleTheme">
-    <AppIcon :name="ICONS_BY_THEME[theme]" size="md" />
-  </button>
-</template>
-
-<script setup>
-import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useTheme } from '@/composables/useTheme'
-import AppIcon from '@/components/ui/AppIcon.vue'
-
-const ICONS_BY_THEME = {
+<script setup lang="ts">
+const THEMES = {
   system: 'monitor',
   light: 'sun',
   dark: 'moon',
-}
+} as const
 
-const { theme, cycleTheme } = useTheme()
+type Theme = keyof typeof THEMES
+
+const colorMode = useColorMode()
 const { t } = useI18n()
 
-const label = computed(
-  () => `${t('general.theme')}: ${t(`general.theme-${theme.value}`)}`
+const theme = computed<Theme>(() =>
+  colorMode.preference in THEMES ? (colorMode.preference as Theme) : 'system',
 )
+
+/** Step through system -> light -> dark -> system. */
+function cycle() {
+  const order = Object.keys(THEMES) as Theme[]
+  colorMode.preference = order[(order.indexOf(theme.value) + 1) % order.length]!
+}
 </script>
+
+<template>
+  <!-- The stored theme is only known in the browser. -->
+  <ClientOnly>
+    <RoundButton
+      data-testid="theme-toggle"
+      :data-theme-mode="theme"
+      :icon="THEMES[theme]"
+      :label="`${t('general.theme')}: ${t(`general.theme-${theme}`)}`"
+      @click="cycle" />
+    <template #fallback>
+      <span class="size-12 shrink-0" />
+    </template>
+  </ClientOnly>
+</template>

@@ -1,32 +1,46 @@
-<template>
-  <div class="flex flex-1 flex-col pb-28">
-    <!-- The pb above clears the fixed action bar, which overlays every screen. -->
-    <Transition name="page" mode="out-in">
-      <IntroScreen v-if="game.phase === PHASE.Intro" key="intro" />
+<script setup lang="ts">
+import { PHASE } from '~/constants/game'
 
+const game = useGameStore()
+
+useEventListener('keydown', (event: KeyboardEvent) => {
+  // While the dialog is open it owns Escape.
+  if (event.key !== 'Escape' || game.isConfirmingExit) return
+  // Stops the same key press from also closing the dialog this opens.
+  event.preventDefault()
+  game.requestExit()
+})
+
+// A new screen should start at the top, not wherever the last grid was left.
+watch(
+  () => game.round,
+  () => window.scrollTo({ top: 0 }),
+)
+</script>
+
+<template>
+  <!-- The bottom padding clears the fixed action bar. -->
+  <div class="flex flex-1 flex-col pb-32">
+    <Transition name="screen" mode="out-in">
+      <IntroScreen v-if="game.phase === PHASE.Intro" key="intro" />
       <BoardScreen
         v-else-if="game.phase === PHASE.Board"
         key="board"
         :fruits="game.fruits" />
-
       <QuestionScreen
         v-else-if="game.phase === PHASE.Question"
         :key="`question-${game.round}`"
         :round="game.questionNumber"
         :total-rounds="game.totalQuestions"
-        :progress="game.progress"
         :fruits="game.fruits" />
-
       <ResultScreen v-else key="result" :fruit="game.result" />
     </Transition>
 
-    <!--
-      One bar for the whole game, mounted outside the transition above so it
-      never re-lays-out as screens come and go.
-    -->
+    <!-- One bar for the whole game, outside the transition above. -->
     <ActionBar>
       <GameActions
         :phase="game.phase"
+        :round="game.round"
         @start="game.start"
         @back="game.previous"
         @next="game.next"
@@ -44,28 +58,3 @@
       @cancel="game.cancelExit" />
   </div>
 </template>
-
-<script setup>
-import { onBeforeUnmount, onMounted } from 'vue'
-import { PHASE } from '@/constants/game'
-import { useGameStore } from '@/stores/game'
-import GameActions from '@/components/game/GameActions.vue'
-import IntroScreen from '@/components/game/IntroScreen.vue'
-import BoardScreen from '@/components/game/BoardScreen.vue'
-import QuestionScreen from '@/components/game/QuestionScreen.vue'
-import ResultScreen from '@/components/game/ResultScreen.vue'
-import ActionBar from '@/components/ui/ActionBar.vue'
-import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
-
-const game = useGameStore()
-
-function onKeydown(event) {
-  // While the dialog is open it owns Escape (it cancels itself).
-  if (event.key === 'Escape' && !game.isConfirmingExit) {
-    game.requestExit()
-  }
-}
-
-onMounted(() => document.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
-</script>

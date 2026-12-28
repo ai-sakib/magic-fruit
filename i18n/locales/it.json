@@ -1,5 +1,5 @@
 {
-  "fruit.pick-fruit": "Scegli una frutta dalla lista",
+  "fruit.pick-fruit": "Scegli una frutta nella tua mente, non dirlo a nessuno",
   "fruit.confirmation": "La frutta che hai scelto è in questa lista?",
   "fruit.available": "Disponibile qui?",
   "fruit.here": "Qui?",
@@ -21,7 +21,7 @@
   "fruit.papaya": "Papaya",
   "fruit.coconut": "Cocco",
   "board.step": "Passo 1",
-  "board.hint": "Tienila per te, poi tocca Avanti.",
+  "board.hint": "Poi tocca Avanti.",
   "intro.step-pick": "Scegli una frutta e tienila segreta",
   "intro.step-answer": "Rispondi a 7 rapide domande sì o no",
   "intro.step-reveal": "Guarda la tua frutta essere indovinata",
